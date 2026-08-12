@@ -1,0 +1,6 @@
+{
+  "name": "RED",
+  "description": "Plataforma web de solidaridad y ayuda humanitaria: solicitudes de emergencia sin registro, gestión para iglesias y colaboradores, mapa interactivo, oraciones y reuniones en Google Meet.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

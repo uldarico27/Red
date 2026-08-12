@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered church or collaborator user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["PUBLIC", "COLLABORATOR", "CHURCH", "ADMIN"] },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "churchName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "HelpRequest": {
+      "title": "HelpRequest",
+      "description": "Emergency or assistance request submitted without required registration",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "needs": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "peopleCount": { "type": "number" },
+        "description": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "address": { "type": "string" },
+        "urgencyLevel": { "type": "string", "enum": ["ALTA", "MEDIA", "BAJA"] },
+        "status": { "type": "string", "enum": ["PENDIENTE", "EN_ATENCION", "ATENDIDA", "CANCELADA"] },
+        "aiSummary": { "type": "string" },
+        "aiCategory": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "assignedName": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["code", "needs", "name", "phone", "status"]
+    },
+    "PrayerRequest": {
+      "title": "PrayerRequest",
+      "description": "Community prayer request",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "reason": { "type": "string" },
+        "locationText": { "type": "string" },
+        "countPraying": { "type": "number" },
+        "countChurches": { "type": "number" },
+        "urgent": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "reason"]
+    },
+    "OnlinePrayer": {
+      "title": "OnlinePrayer",
+      "description": "Scheduled online prayer meeting with Google Meet integration",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "churchName": { "type": "string" },
+        "churchId": { "type": "string" },
+        "meetUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["PROXIMAMENTE", "EN_VIVO", "FINALIZADA"] },
+        "participantCount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "churchName", "meetUrl", "status"]
+    },
+    "Shelter": {
+      "title": "Shelter",
+      "description": "Shelter or donation point",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "totalBeds": { "type": "number" },
+        "availableBeds": { "type": "number" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["DISPONIBLE", "LLENO", "CERRADO"] },
+        "services": { "type": "array" },
+        "churchId": { "type": "string" }
+      },
+      "required": ["name", "address", "lat", "lng", "status"]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "Emergency news alert",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "date": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" }
+      },
+      "required": ["title", "description", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles for collaborators and churches"
+    },
+    "/requests/{requestId}": {
+      "schema": "HelpRequest",
+      "description": "Emergency help requests created publicly without account"
+    },
+    "/prayers/{prayerId}": {
+      "schema": "PrayerRequest",
+      "description": "Community prayer requests"
+    },
+    "/online_prayers/{onlinePrayerId}": {
+      "schema": "OnlinePrayer",
+      "description": "Online prayer sessions with Google Meet links"
+    },
+    "/shelters/{shelterId}": {
+      "schema": "Shelter",
+      "description": "Shelters and help distribution points"
+    },
+    "/news/{newsId}": {
+      "schema": "NewsItem",
+      "description": "Emergency news and official updates"
+    }
+  }
+}
